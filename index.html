@@ -1,0 +1,53 @@
+<!-- TAB BÁO CÁO (Thay thế toàn bộ nội dung trong thẻ <div id="tab-report">) -->
+<div id="tab-report" class="tab-pane">
+    <div class="card filter-row">
+        <div class="filter-type-selector">
+            <button class="filter-btn active" onclick="setReportMode('date')">Ngày</button>
+            <button class="filter-btn" onclick="setReportMode('week')">Tuần</button>
+            <button class="filter-btn" onclick="setReportMode('month')">Tháng</button>
+        </div>
+        <div class="filter-input-area">
+            <input type="date" id="reportDate" onchange="updateReport()" style="display:block">
+            <input type="month" id="reportMonth" onchange="updateReport()" style="display:none">
+        </div>
+        <button class="btn-excel" onclick="exportExcel()">📥 Xuất Excel</button>
+    </div>
+
+    <!-- SLIDER CẢNH BÁO CHECK-IN 3 NGÀY -->
+    <div class="card alert-card">
+        <div class="alert-header">
+            <h3>🔔 Khách sắp Check-in (3 ngày tới)</h3>
+            <div class="alert-controls">
+                <button onclick="moveAlertSlide(-1)">❮</button>
+                <button onclick="moveAlertSlide(1)">❯</button>
+            </div>
+        </div>
+        <div class="alert-slider-wrapper">
+            <div id="alert-container" class="alert-grid-container">
+                <!-- Nội dung được nạp từ JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="card stat-box"><small id="stat-title">Doanh Thu</small><b id="totalR">0đ</b></div>
+        <div class="card stat-box"><small>Công Suất Phòng</small><b id="totalO">0%</b></div>
+    </div>
+
+    <div class="charts-row">
+        <div class="card chart-box"><h4>Nguồn Khách</h4><canvas id="revPie"></canvas></div>
+        <div class="card chart-item"><h4>Tỉ Lệ Lấp</h4><canvas id="occPie"></canvas></div>
+    </div>
+
+    <div class="card">
+        <h3>Dữ Liệu Chi Tiết</h3>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr><th>Phòng</th><th>Khách</th><th>Check-in</th><th>Check-out</th><th>Tổng Thu</th><th>Xoá</th></tr>
+                </thead>
+                <tbody id="reportTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
